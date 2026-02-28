@@ -84,7 +84,16 @@ const TaskOrchestrator = () => {
       <button
         onClick={startOrchestrator}
         disabled={started}
-        style={{ padding: '10px 20px', cursor: started ? 'default' : 'pointer' }}
+        style={{
+          padding: '10px 20px',
+          cursor: started ? 'not-allowed' : 'pointer',
+          opacity: started ? 0.6 : 1,
+          backgroundColor: allDone ? '#4caf50' : '#2196f3',
+          color: '#fff',
+          border: 'none',
+          borderRadius: '6px',
+          fontSize: '16px'
+        }}
       >
         {allDone ? '✅ All Done!' : started ? '⏳ Processing...' : 'Start Processing 🚀'}
       </button>
